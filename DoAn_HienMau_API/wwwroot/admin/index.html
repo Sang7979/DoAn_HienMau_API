@@ -1,0 +1,305 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Panel - Blood Management</title>
+    <link rel="stylesheet" href="./admin.css" />
+</head>
+
+<body>
+    <div class="app">
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="sidebar">
+            <div class="brand">
+                <div class="brand__logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"></path>
+                    </svg>
+                </div>
+                <div class="brand__text">
+                    <div class="brand__title">Admin Panel</div>
+                    <div class="brand__sub">BLOOD MANAGEMENT</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <a class="nav__item" href="#" data-page="schedule">
+                    <span class="nav__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                            <path d="M16 2v4M8 2v4M3 10h18"></path>
+                        </svg>
+                    </span>
+                    <span class="nav__text">Quản lý lịch hiến máu</span>
+                </a>
+
+                <a class="nav__item" href="#" data-page="staff">
+                    <span class="nav__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 3v6a6 6 0 0 0 12 0V3"></path>
+                            <path d="M10 3v6M14 3v6"></path>
+                            <path d="M18 14a4 4 0 0 0 0 8"></path>
+                            <circle cx="18" cy="20" r="2"></circle>
+                        </svg>
+                    </span>
+                    <span class="nav__text">Quản lý nhân viên</span>
+                </a>
+
+                <a class="nav__item" href="#" data-page="users">
+                    <span class="nav__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </span>
+                    <span class="nav__text">Quản lý người dùng</span>
+                </a>
+
+                <!-- ❌ XÓA 2 NÚT THỐNG KÊ TRÊN PANEL: stats / statistics (nếu bạn từng có) -->
+                <!-- <a class="nav__item" href="#" data-page="stats">...</a> -->
+                <!-- <a class="nav__item" href="#" data-page="statistics">...</a> -->
+
+                <a class="nav__item" href="#" data-page="news">
+                    <span class="nav__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19a2 2 0 0 0 2 2h14"></path>
+                            <path d="M6 17V3h12v14"></path>
+                            <path d="M8 7h8M8 11h8M8 15h6"></path>
+                        </svg>
+                    </span>
+                    <span class="nav__text">Cập nhật tin tức</span>
+                </a>
+
+                <a class="nav__item" href="#" data-page="inventory">
+                    <span class="nav__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 8l-9 5-9-5"></path>
+                            <path d="M3 8l9-5 9 5"></path>
+                            <path d="M12 13v9"></path>
+                            <path d="M21 8v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"></path>
+                        </svg>
+                    </span>
+                    <span class="nav__text">Kho quản lý máu</span>
+                </a>
+
+                <a class="nav__item" href="#" data-page="me">
+                    <span class="nav__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21a8 8 0 0 0-16 0"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                    <span class="nav__text">Cá nhân nhân viên</span>
+                </a>
+
+                <div class="nav__spacer"></div>
+
+                <a class="nav__item nav__logout" href="#" id="btnLogout">
+                    <span class="nav__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 17l5-5-5-5"></path>
+                            <path d="M15 12H3"></path>
+                            <path d="M21 3v18a2 2 0 0 1-2 2h-6"></path>
+                        </svg>
+                    </span>
+                    <span class="nav__text">Đăng xuất</span>
+                </a>
+            </nav>
+
+            <div class="sidebar__foot">© 2025 BloodMgmt</div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+            <header class="topbar">
+                <button class="iconbtn" id="btnToggle" title="Mở/đóng menu" aria-label="Toggle menu" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+                <div class="topbar__left">
+                    <div class="topbar__title" id="pageTitle">Kho Quản Lý Máu</div>
+                    <div class="topbar__crumb" id="breadcrumb">Trang chủ / Kho quản lý máu</div>
+                </div>
+
+                <div class="topbar__right">
+                    <button class="iconbtn" id="btnRefresh" title="Làm mới" aria-label="Refresh" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12a9 9 0 1 1-3-6.7"></path>
+                            <path d="M21 3v6h-6"></path>
+                        </svg>
+                    </button>
+
+                    <div class="pill">
+                        <span class="pill__dot"></span>
+                        <span id="adminName">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="content">
+                <!-- INVENTORY -->
+                <div id="page-inventory" class="page">
+                    <div class="hero">
+                        <div class="hero__label">Tổng số túi máu</div>
+                        <div class="hero__value" id="totalBags">-- túi máu</div>
+
+                        <div class="hero__chip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 16v-4"></path>
+                                <path d="M12 8h.01"></path>
+                            </svg>
+                            <span id="unitTextValue">Đơn vị: 1 túi ~ 250-450ml</span>
+                        </div>
+
+                        <div class="hero__bg"></div>
+                    </div>
+
+                    <h3 class="sectionTitle">Tồn kho theo nhóm</h3>
+                    <div class="grid8" id="bloodGrid"></div>
+
+                    <h3 class="sectionTitle">Chức năng quản lý</h3>
+                    <div class="grid4">
+                        <div class="actionCard" data-action="nhap">
+                            <div class="actionCard__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"></path>
+                                    <path d="M7 10l5 5 5-5"></path>
+                                    <path d="M5 21h14"></path>
+                                </svg>
+                            </div>
+                            <div class="actionCard__title">Nhập máu</div>
+                            <div class="actionCard__sub">Chọn lịch hiến</div>
+                        </div>
+
+                        <div class="actionCard" data-action="xuat">
+                            <div class="actionCard__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21V9"></path>
+                                    <path d="M7 14l5-5 5 5"></path>
+                                    <path d="M5 3h14"></path>
+                                </svg>
+                            </div>
+                            <div class="actionCard__title">Xuất máu</div>
+                            <div class="actionCard__sub">Cấp phát bệnh viện</div>
+                        </div>
+
+                        <!-- ✅ NÚT THỐNG KÊ GIỮ LẠI – bấm vào sẽ qua from statistics -->
+                        <div class="actionCard" data-action="thongke">
+                            <div class="actionCard__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 3v18h18"></path>
+                                    <path d="M7 14v4M11 10v8M15 6v12M19 12v6"></path>
+                                </svg>
+                            </div>
+                            <div class="actionCard__title">Thống kê</div>
+                            <div class="actionCard__sub">Máu đã sử dụng</div>
+                        </div>
+
+                        <div class="actionCard" data-action="canhbao">
+                            <div class="actionCard__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10.3 3.2L1.9 17a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.2a2 2 0 0 0-3.4 0z"></path>
+                                    <path d="M12 9v4"></path>
+                                    <path d="M12 17h.01"></path>
+                                </svg>
+                            </div>
+                            <div class="actionCard__title">Cảnh báo</div>
+                            <div class="actionCard__sub">Sắp hết hạn</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCHEDULE -->
+                <div id="page-schedule" class="page hidden" hidden>
+                    <div class="row">
+                        <div class="hgroup">
+                            <h2>Quản lý Lịch Hiến Máu</h2>
+                            <p class="muted">Trang chủ / Quản lý lịch</p>
+                        </div>
+
+                        <button class="btnPrimary" id="btnAddSchedule" type="button">
+                            <span class="btnPrimary__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 5v14M5 12h14"></path>
+                                </svg>
+                            </span>
+                            Thêm Lịch Mới
+                        </button>
+                    </div>
+
+                    <div class="scheduleToolbar">
+                        <div class="segmented" role="tablist" aria-label="Chế độ xem">
+                            <button class="segmented__btn active" data-view="day" type="button">Ngày</button>
+                            <button class="segmented__btn" data-view="week" type="button">Tuần</button>
+                            <button class="segmented__btn" data-view="month" type="button">Tháng</button>
+                        </div>
+
+                        <div class="dateNav">
+                            <button class="iconbtn dateNav__btn" id="btnPrevDate" title="Trước" aria-label="Prev" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M15 18l-6-6 6-6"></path>
+                                </svg>
+                            </button>
+
+                            <div class="dateNav__text" id="dateNavText">--/--/----</div>
+
+                            <button class="iconbtn dateNav__btn" id="btnNextDate" title="Sau" aria-label="Next" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="scheduleToolbar__right">
+                            <div class="searchbox">
+                                <svg class="searchbox__icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="7"></circle>
+                                    <path d="M21 21l-4.3-4.3"></path>
+                                </svg>
+                                <input id="scheduleSearch" placeholder="Tìm kiếm địa điểm, sự kiện..." />
+                            </div>
+
+                            <button class="iconbtn" id="btnScheduleFilter" title="Bộ lọc" aria-label="Filter" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 5h18M6 12h12M10 19h4"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="scheduleGrid" id="scheduleGrid"></div>
+                </div>
+
+                <!-- DYNAMIC PAGES -->
+                <div id="page-schedule-add" class="page hidden" hidden data-dynamic="1"></div>
+                <div id="page-schedule-detail" class="page hidden" hidden data-dynamic="1"></div>
+                <div id="page-schedule-edit" class="page hidden" hidden data-dynamic="1"></div>
+
+                <!-- ✅ NEW: STATISTICS (FORM THỐNG KÊ KHO MÁU) -->
+                <div id="page-statistics" class="page hidden" hidden data-dynamic="1"></div>
+
+                <!-- PLACEHOLDER -->
+                <div id="page-staff" class="page hidden" hidden><div class="bloodCard">Trang nhân viên (demo)</div></div>
+                <div id="page-users" class="page hidden" hidden><div class="bloodCard">Trang người dùng (demo)</div></div>
+                <div id="page-news" class="page hidden" hidden><div class="bloodCard">Trang tin tức (demo)</div></div>
+                <div id="page-me" class="page hidden" hidden><div class="bloodCard">Trang cá nhân (demo)</div></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        window.ADMIN_CFG = window.ADMIN_CFG || {};
+        // window.ADMIN_CFG.baseUrl = "http://localhost:5081";
+    </script>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
